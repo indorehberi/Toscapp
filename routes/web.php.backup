@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+// ========================
+// ROUTE DASHBOARD SEDERHANA (TEST DULU)
+// ========================
+Route::middleware(['auth'/*, 'role.redirect'*/])->group(function () {
+    // Route khusus admin
+    Route::get('/admin/dashboard', function() {
+        return view('admin.dashboard');
+    })->name('admin.dashboard');
+    
+    // Route khusus guru
+    Route::get('/guru/dashboard', function() {
+        return view('guru.dashboard');
+    })->name('guru.dashboard');
+    
+    // Route khusus siswa
+    Route::get('/siswa/dashboard', function() {
+        return view('siswa.dashboard');
+    })->name('siswa.dashboard');
+    
+    // Profile routes (default Breeze)
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+require __DIR__.'/auth.php';
